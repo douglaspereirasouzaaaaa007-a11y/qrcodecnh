@@ -1,0 +1,46 @@
+modules = ["nodejs-20", "web", "bun-1.3", "postgresql-16"]
+
+[nix]
+channel = "stable-25_05"
+
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bun run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["bun", ".output/server/index.mjs"]
+build = ["bash", "-c", "unset DEV_SERVER__PROJECT_PATH && unset LOVABLE_SANDBOX && bun run build && bun patch-cjs-helpers.mjs"]
+
+[userenv]
+
+[userenv.production]
+VITE_PUBLIC_URL = "https://identidade-doc.com"

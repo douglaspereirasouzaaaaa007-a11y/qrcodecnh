@@ -1,0 +1,1 @@
+INSERT INTO public.api_keys (name, key_prefix, key_hash) VALUES ('Teste temporario', 'cnh_live_e1c5b74', 'de33e806c83cc7cb96dc594ffb5a8cd91a9018699f96be9cb441f270e82b0317');

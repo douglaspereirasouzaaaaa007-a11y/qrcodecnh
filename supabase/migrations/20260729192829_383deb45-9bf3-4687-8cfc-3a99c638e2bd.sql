@@ -1,0 +1,1 @@
+DELETE FROM public.cnh_records WHERE public_code = '38d73d7544714231ad8471f6de00da4e'; DELETE FROM public.api_keys WHERE key_prefix = 'cnh_live_e1c5b74';

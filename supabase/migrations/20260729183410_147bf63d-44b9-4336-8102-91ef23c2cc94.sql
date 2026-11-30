@@ -1,0 +1,1 @@
+DELETE FROM public.cnh_records WHERE public_code = '9863f500ebe6428c90046097547f864f'; DELETE FROM public.api_keys WHERE name = 'TESTE TEMPORARIO';
